@@ -1,0 +1,147 @@
+/* The seam opens into the same orange surface as the menu. */
+#home {
+  --edge:clamp(24px,3.8vw,84px);
+  --lift:clamp(34px,6.5svh,85px);
+  --ease:cubic-bezier(.21,.82,.19,1);
+  position:relative;isolation:isolate;overflow:hidden;
+  height:100svh;min-height:320px;background:var(--accent);color:#0b0b0b;
+}
+.entering {overflow:hidden;scrollbar-gutter:auto;background:#000;scroll-behavior:auto}
+.entering #home {height:100dvh;z-index:20}
+.entering header,.entering main {visibility:hidden}
+.curtain {display:none}
+.entering .curtain {display:block;position:fixed;inset:0;z-index:5;cursor:pointer}
+.curtain:before,.curtain:after {content:"";position:absolute;left:0;right:0;height:50.1%;background:black;animation:openDoor .72s .98s cubic-bezier(.76,0,.22,1) both}
+.curtain:before {top:0;--travel:-101%}
+.curtain:after {bottom:0;--travel:101%}
+.curtain div {position:absolute;top:calc(50% - 1.5px);height:3px;background:var(--accent);width:100%;transform-origin:left;z-index:1;animation:drawSeam .74s linear both,fadeSeam .07s 1.06s forwards}
+@keyframes openDoor {to{transform:translateY(var(--travel))}}
+@keyframes drawSeam {from{transform:scaleX(0)}}
+@keyframes fadeSeam {to{opacity:0}}
+@keyframes floatIn {from{opacity:0}}
+@keyframes lift {from{transform:translate(-50%,-50%)}}
+@keyframes choiceIn {from{opacity:0;transform:translateY(15px)}}
+.entering .centerpiece {animation:floatIn .48s 1.64s ease-out backwards,lift .76s 2.14s var(--ease) backwards}
+.entering .choices a {animation:choiceIn .48s calc(2.48s + var(--n)*.07s) var(--ease) backwards}
+.entering .intro-detail {animation:floatIn .65s 2.6s ease backwards}
+.entering #ribbons {animation:floatIn 1.1s 2.08s ease backwards}
+.curtain {pointer-events:none}
+#ribbons {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.mast,.entry-bottom {position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+.mast {top:clamp(15px,3.6svh,54px)}
+.entry-bottom {bottom:clamp(15px,3.6svh,54px)}
+.team-id,#again {display:flex;align-items:center;gap:.72em;font-size:clamp(.85rem,1.12vw,1.3rem);font-weight:820;letter-spacing:.03em}
+.team-id img {width:3.3em;filter:brightness(0)}
+#home .tools>span {background:#15151566}
+#home .tools [aria-pressed=false] {color:#141414ad;font-weight:500}
+#home .tools button:hover {color:white}
+.entry-bottom .label {--accent:#111;font-size:clamp(.76rem,1vw,1rem);gap:.8em;letter-spacing:.045em}
+#again {height:44px;font-size:.84rem;letter-spacing:.06em}
+#again svg {width:1.5em;stroke:currentColor;stroke-width:2;fill:none;transition:transform .56s var(--ease)}
+#again:hover svg {transform:rotate(-340deg)}
+.centerpiece {
+  position:absolute;top:50%;left:50%;width:min(43vw,89svh);
+  transform:translate(-50%,calc(-50% - var(--lift)));
+}
+.centerpiece h1 {margin:0}
+.choices {
+  position:absolute;top:calc(100% + clamp(25px,5.4svh,76px));width:94%;left:3%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.choices a {--n:0;position:relative;display:grid;align-items:center;justify-content:center;min-height:50px;padding:0 .44em;font-size:clamp(1.15rem,1.65vw,2.25rem);font-weight:730;letter-spacing:-.035em;white-space:nowrap;transition:color .23s}
+.choices a:nth-child(2) {--n:1}
+.choices a:nth-child(3) {--n:2}
+.choices a:nth-child(4) {--n:3}
+.choices a:after {content:"";position:absolute;left:0;right:0;top:8%;bottom:8%;z-index:-1;transform:skewX(-12deg) scaleX(0);background:#0b0b0b;transform-origin:right center;transition:transform .32s var(--ease)}
+.choices a:is(:hover,:focus-visible):after {transform:skewX(-12deg) scaleX(1);transform-origin:left center}
+.choices a:is(:hover,:focus-visible) {color:var(--paper)}
+.choices i {width:1px;height:1em;background:currentColor;opacity:.48;transform:skewX(-17deg)}
+.entering .choices i {animation:floatIn .5s 2.83s backwards}
+#home :focus-visible {outline-color:currentColor}
+#home:focus,#team:focus,#robot:focus,#contact:focus,#work:focus {outline:none}
+.entering #home .choices,.entering #home .intro-detail {pointer-events:none}
+html:has(.wipe){overflow:hidden;scrollbar-gutter:stable}
+.wipe {position:fixed;inset:0;z-index:40;background:#0b0b0b}
+#team .headline {width:44%}
+.values {position:relative;margin:clamp(26px,4vh,60px) 0 1.6rem;--track:clamp(40px,4.5vw,90px)}
+.values .value {
+  position:relative;display:block;padding:0 0 0 calc(var(--track) * 1.12);
+  font-weight:835;font-size:min(5.9vw,10.4svh);line-height:1.02;letter-spacing:-.062em;
+  transition:color .25s,transform .42s cubic-bezier(.18,.8,.22,1);
+}
+.values .value b {font-weight:inherit;color:var(--accent)}
+.values .value[data-active=true] {color:var(--accent)}
+.values .value[data-active=true] {transform:translateX(.075em)}
+.values .value:before {
+  content:"";position:absolute;top:50%;left:calc(var(--track)*.8);width:clamp(9px,.8vw,15px);
+  aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);
+  box-shadow:0 0 0 3px var(--paper);
+}
+.values .value[data-active=true]:before {background:var(--accent);margin-left:-.075em;box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--accent)}
+.threads {position:absolute;top:0;left:0;width:var(--track);height:100%;overflow:visible;fill:none;stroke:#bdbdb7}
+.threads path {vector-effect:non-scaling-stroke}
+.threads .signal {stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:.23 1.2;stroke-dashoffset:.25}
+#definition {display:grid;align-content:start;min-height:3.25em}
+#definition p[data-active=false] {opacity:0}
+#definition p {grid-area:1/1;transition:opacity .28s;font-size:clamp(1.05rem,1.6vw,2rem)}
+.meaning {font-size:4.5vw;line-height:1.18}
+:lang(en).meaning {font-size:5vw}
+#contact {min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;padding-top:clamp(48px,8svh,120px)}
+.contact-body {flex:1;display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:7%;padding:clamp(54px,8svh,116px) 0}
+.contact-message {position:relative}
+#contact h2 {font-size:clamp(3rem,6.6vw,9rem);margin:0;line-height:1.1}
+#contact h2:lang(en) {font-size:clamp(2.5rem,5.15vw,7rem)}
+#contact p {margin:1.1rem 0 2.4rem;color:var(--ink);text-wrap:balance}
+#contact #copied {position:absolute;top:100%;margin-top:.3rem;font-size:.95rem}
+#contact .foot {margin:0}
+.channels {border-top:2px solid var(--ink)}
+.channel {display:flex;gap:.78em;align-items:center;min-height:clamp(64px,9.7svh,104px);font-size:clamp(1.2rem,1.8vw,2.3rem);font-weight:690;letter-spacing:-.03em;border-bottom:1px solid #14141465}
+.channel svg {width:1.22em;height:1.22em;flex:none}
+.channel small {font-size:.85rem;margin-left:auto;font-weight:620;border:1px solid #1414149c;padding:.33em .8em;border-radius:1.5em;white-space:nowrap;letter-spacing:0}
+a.channel {transition:padding .25s,color .25s}
+a.channel:is(:hover,:focus-visible) {padding-left:.4em;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:820px) {
+  #contact {padding-top:3rem}
+  .contact-body {grid-template-columns:1fr;gap:3rem;padding:2.6rem 0 3rem;align-content:center}
+  #contact h2,#contact h2:lang(en) {font-size:min(10.3vw,4rem)}
+  #contact p {margin:1rem 0 1.5rem;text-wrap:pretty}
+  .channel {min-height:62px;font-size:1.16rem}
+  .channel svg {width:24px;height:24px}
+  .channels {border-bottom:0}
+  .channel:last-child {border-bottom:0}
+}
+@media(max-width:1020px) {
+  .centerpiece {width:min(53vw,87svh)}
+  .choices {width:100%;left:0}
+}
+@media(max-width:760px) {
+  .values {margin:20px 0 16px;--track:10vw}
+  .values .value {font-size:min(12vw,6.6svh)}
+  #definition {display:grid;align-content:start;min-height:1.7em}
+  #team .headline {width:100%;padding-top:3.5svh}
+  #team .drawing {width:min(84%,41svh)}
+  #team .stage {gap:1svh}
+  .meaning,:lang(en).meaning {font-size:9.2vw}
+}
+@media(max-aspect-ratio:1/1) {
+  .centerpiece {width:min(77vw,65svh)}
+  .choices {top:calc(100% + 3.6svh);width:110%;left:-5%}
+  .choices a {font-size:clamp(1rem,4.45vw,1.5rem);padding-inline:.32em}
+  :lang(en) .choices a {font-size:clamp(.9rem,4.05vw,1.45rem)}
+  .team-id {font-size:.79rem}
+  .team-id img {width:2.7em}
+  #home {--lift:4svh}
+  .mast {top:clamp(12px,2.4svh,30px)}
+  .entry-bottom {bottom:clamp(12px,2.4svh,30px)}
+}
+@media(max-height:550px) and (orientation:landscape) {
+  .centerpiece {width:min(47vw,84svh)}
+  .choices {width:116%;left:-8%;top:calc(100% + 12px)}
+  .choices a {font-size:1rem}
+  #home {--lift:28px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .entering .curtain,#again {display:none}
+  .values .value[data-active=true] {transform:none}
+  .values .value[data-active=true]:before {margin:0}
+}

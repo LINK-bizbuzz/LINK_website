@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINK — FTC Team 34049</title>
+<meta name="description" content="모든 움직임에 근거를 두고, 모든 실패에서 가능성을 발견합니다. FTC 팀 34049 LINK의 이야기와 BIOBUZZ 로봇 설계 기록.">
+<meta name="theme-color" content="#ff5014">
+<script>
+const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+if (navigationType === 'reload') {
+  // Disable restoration before the browser lays out the previous section.
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+  addEventListener('pageshow', () => {
+    scrollTo({top:0,left:0,behavior:'instant'});
+    requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
+  }, {once:true});
+}
+if ((!location.hash || location.hash === '#home') && navigationType !== 'back_forward' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('entering');
+}
+</script>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entry.css">
+<script src="main.js" defer></script>
+<script src="entry.js" defer></script>
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="word" viewBox="0 0 466 140">
+<g transform="translate(29 0) skewX(-12)" fill="currentColor">
+<path d="M1 0H51V100H111V140H1Z"/>
+<path d="M119 0H169V140H119Z"/>
+<path d="M180 0H228L274 68V0H321V140H274L227 72V140H180Z" transform="translate(18) scale(.90 1)"/>
+<path d="M322 0H371V49L413 0H473L410 68L475 140H411L371 91V140H322Z" transform="translate(59) scale(.8 1)"/>
+</g>
+</symbol>
+<clipPath id="edge" clipPathUnits="objectBoundingBox">
+<path transform="scale(.000713267 .000891266)" clip-rule="evenodd" d="M4 710L11 659L38 597L69 543L104 526L145 520L205 528L239 550L240 516L315 488L358 470L470 440L488 424L516 421L522 399L537 365L563 365L573 352L607 361L634 357L672 364L847 65Q856 32 878 34Q902 -7 930 13Q980 -1 989 56L1060 59Q1080 27 1122 35Q1154 1 1198 34L1186 114L1144 180L1136 307L1162 306Q1217 311 1206 341L1233 331L1223 439L1279 445L1327 448L1376 460L1395 509L1388 574L1377 628L1354 694L1320 733L1297 741L1255 733L1238 753L970 914L948 1004L903 1077L863 1111L810 1108L743 1092L715 1077L689 1021L558 1114L61 951L47 930L47 853L24 830L5 757Z M801 355L894 200L922 158L936 125L950 118L1039 119L925 310L897 305L872 310L855 319L841 355Z M1050 335L1095 259L1090 301L1071 322Z"/>
+</clipPath>
+<symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+</defs></svg>
+<section id="home" aria-label="LINK">
+  <div class="curtain" aria-hidden="true"><div></div></div>
+  <canvas id="ribbons" aria-hidden="true"></canvas>
+  <div class="mast intro-detail">
+    <div class="team-id"><img src="assets/mark.svg" alt="">TEAM 34049</div>
+    <div class="tools"><svg aria-hidden="true"><use href="#globe"/></svg><button data-lang="ko" aria-pressed="true" aria-label="한국어">KO</button><span></span><button data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+  </div>
+  <div class="centerpiece">
+    <h1><span class="sr">LINK</span><svg viewBox="0 0 466 140" aria-hidden="true"><use href="#word"/></svg></h1>
+    <div class="choices" role="navigation" aria-label="LINK">
+      <a href="#team" data-en="Team">팀</a>
+      <a href="#work" data-en="Work">결과물</a>
+      <a href="#robot" data-en="Robot design">로봇 설계</a>
+      <a href="#contact" data-en="Contact">문의</a>
+    </div>
+  </div>
+  <div class="entry-bottom intro-detail">
+    <div class="label"><i></i>FTC BIOBUZZ 2026–27</div>
+    <button id="again" aria-label="인트로 다시 보기" data-aria="Replay intro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 1.75 6.3M3.5 4.75V11h6.25"/></svg> INTRO
+    </button>
+  </div>
+</section>
+<header>
+<div class="bar">
+<a href="#home" aria-label="LINK" class="brand"><img src="assets/mark.svg" alt=""><svg aria-hidden="true" viewBox="0 0 466 140"><use href="#word"/></svg></a>
+<nav id="nav"><a href="#team" data-en="Team">팀</a><a href="#work" data-en="Work">결과물</a><a href="#robot" data-en="Robot design">로봇 설계</a><a href="#contact" data-en="Contact">문의</a></nav>
+<div class="tools"><svg aria-hidden="true"><use href="#globe"/></svg><button data-lang="ko" aria-pressed="true" aria-label="한국어">KO</button><span></span><button data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div>
+</div>
+<div class="progress"></div>
+</header>
+<main>
+<section id="team">
+<div class="grid"></div>
+<div class="stage">
+<div class="headline">
+<div class="label"><i></i>JBSH ROBOTICS · TEAM 34049</div>
+<div class="values">
+  <svg class="threads" viewBox="0 0 70 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M56 50C4 50 4 150 56 150M56 150C4 150 4 250 56 250M56 250C4 250 4 350 56 350"/>
+    <path d="M56 50C-14 50 -14 250 56 250M56 150C-14 150 -14 350 56 350"/>
+    <path d="M56 50C-16 50 -16 350 56 350"/>
+  </svg>
+  <div class="value" data-active="true"><b>L</b>ogic</div>
+  <div class="value" data-active="false"><b>I</b>teration</div>
+  <div class="value" data-active="false"><b>N</b>avigate</div>
+  <div class="value" data-active="false"><b>K</b>nowledge</div>
+</div>
+<div id="definition">
+  <p data-en="Every design starts with a reason.">논리적으로 설계합니다.</p>
+  <p data-active="false" data-en="Each iteration brings us closer.">반복으로 완성도를 높입니다.</p>
+  <p data-active="false" data-en="We keep looking for a better way.">끊임없이 더 나은 방향을 찾습니다.</p>
+  <p data-active="false" data-en="We turn experience into knowledge.">경험을 지식으로 쌓습니다.</p>
+</div>
+</div>
+<div class="drawing">
+<div class="sun"></div>
+<svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
+<circle cx="300" cy="300" r="287"/>
+<circle class="ticks" cx="300" cy="300" r="278" pathLength="360"/>
+<path class="axis" d="M300 -18V618M-18 300H618"/>
+<g class="satellite"><circle cx="300" cy="300" r="287" stroke-dasharray="112 1692"/><circle cx="587" cy="300" r="5" fill="currentColor"/></g>
+</svg>
+<div class="machine"><img fetchpriority="high" class="cut" width="1402" height="1122" src="assets/link.png" alt="LINK 로봇 콘셉트 일러스트" data-alt="LINK robot concept illustration"></div>
+</div>
+<span class="cross a"></span><span class="cross b"></span><span class="cross c"></span><span class="cross d"></span>
+</div>
+<div class="base">
+<a href="#story" class="scroll"><span class="mouse"></span>SCROLL</a>
+<div class="season"><span>FIRST TECH CHALLENGE<b>BIOBUZZ 2026–27</b></span><i aria-hidden="true"></i></div>
+</div>
+</section>
+<section id="story" class="block">
+<div class="label"><i></i>TEAM</div>
+<div class="split">
+<h2 class="meaning reveal" data-en="A reason behind<br>every move<span>.</span><br>Possibility in<br>every failure<span>.</span>">모든 움직임에<br>근거를 두고<span>,</span><br>모든 실패에서<br>가능성을 발견합니다<span>.</span></h2>
+<div class="story reveal">
+<h3 data-en="We are Team 34049 LINK.">우리는 팀 34049 LINK입니다.</h3>
+<p data-en="We turn a lucky first success into a skill we can rely on in every match. We start each day where we hit our limits yesterday.">우연히 얻은 한 번의 성공을 언제든 재현할 수 있는 실력으로 만드는 것. 어제의 한계를 오늘의 출발점으로 삼아 끊임없이 발전하는 것.</p>
+<p data-en="That’s the engineering challenge we’ve chosen.">이것이 우리가 추구하는 기술이자 도전입니다.</p>
+<div class="rows">
+<details><summary data-en="Members">구성원</summary><div id="members"><ul><li>Hwi-jin Jang</li><li>Yu-on Ko</li><li>Sang-jin Lee</li><li>Jong-su Baek</li><li>Dong-hwa Kim</li><li>Eun-seong Kim</li><li>Jung-hyun Lee</li></ul></div></details>
+<details><summary data-en="History">연혁</summary><div class="timeline">
+<article><time datetime="2025-11">2025.11</time><b data-en="Team 34049 TRY begins">팀 34049 TRY 창단</b><p data-en="We chose the name TRY as a promise to take on every challenge together.">어떤 어려움이 찾아와도 함께 도전하자는 약속을 담아 팀 이름을 TRY로 정했습니다.</p></article>
+<article><time datetime="2026-01">2026.01</time><b data-en="KRC debut and Rising Star Award">첫 KRC 출전과 라이징 스타상 수상</b><p data-en="For DECODE, we worked through the reasoning behind each design choice, from the frame to the code. Our design earned first place among rookie teams in the category.">DECODE 시즌, 기구 설계부터 프로그래밍까지 매 선택의 근거를 따져 가며 로봇을 완성했습니다. 첫 KRC에서 디자인·설계 부문 신생팀 1위에 올랐습니다.</p></article>
+<article><time data-en="Today">현재</time><b data-en="A new chapter as LINK">LINK로 새 출발</b><p data-en="With new teammates and a new name, Team 34049 is preparing for BIOBUZZ.">팀 34049는 새로운 팀원들과 함께 LINK라는 이름으로 BIOBUZZ 시즌을 준비합니다.</p></article>
+</div></details>
+<details><summary data-en="Competitions">참가 대회</summary><div class="timeline">
+<article><time datetime="2026-01">2026.01</time><b>KRC · DECODE</b><p data-en="Team 34049 TRY · Rising Star Award">팀 34049 TRY · 라이징 스타상</p></article>
+<article><time>2026–27</time><b>FIRST Tech Challenge · BIOBUZZ</b><p data-en="LINK · Preparing for competition">LINK · 참가 준비 중</p></article>
+</div></details>
+</div>
+</div></div>
+</section>
+<section id="work" class="block">
+<div class="label"><i></i>PORTFOLIO</div>
+<div class="split reveal">
+<div class="workcopy"><h2>Leave <br>+ Park</h2>
+<p data-en="A Java routine for leaving the wall and parking in the loading zone.">벽에서 출발해 로딩 존에 주차하는<br>자율주행 프로그램입니다.</p>
+<button class="pill" id="open" data-en="View portfolio">포트폴리오 보기</button></div>
+<div class="simulation">
+<svg viewBox="0 0 540 300" role="img" aria-label="Leave + Park">
+<defs>
+<pattern id="floor" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#343434" stroke-width="1.5"/></pattern>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0V9" stroke="currentColor" opacity=".5" stroke-width="2"/></pattern>
+</defs>
+<rect width="540" height="300" fill="url(#floor)"/>
+<path d="M38 12V264H512" fill="none" stroke="#aaa" stroke-width="2"/>
+<path d="M304 117H483V264H304Z" fill="url(#hatch)" stroke="currentColor"/>
+<text x="393" y="247" text-anchor="middle" fill="white" font-size="13" font-family="monospace">LOADING ZONE</text>
+<path id="route" d="M129 217V80H394V165" stroke="currentColor" fill="none" stroke-width="3" stroke-dasharray="7 5"/>
+<g class="bot" fill="#171717" stroke="white" stroke-width="2.5">
+<rect x="-42" y="-45" width="84" height="90" rx="4"/>
+<path d="M-29 -45V45M29 -45V45M-29 31H29M-29 -31H29"/>
+<path d="M-49 -39H-35V-9H-49ZM35 -39H49V-9H35ZM-49 9H-35V39H-49ZM35 9H49V39H35Z" fill="white"/>
+<path d="M-13 6L0 -10L13 6" stroke="currentColor" stroke-width="5"/>
+</g></svg>
+<div class="simbar"><div><button data-mode="leave" aria-pressed="false">LEAVE</button><button data-mode="park" aria-pressed="true">PARK</button></div><button id="replay"><span aria-hidden="true">↻</span> <span data-en="Replay">다시 재생</span></button></div></div>
+</div></section>
+<section id="robot" class="block">
+<div class="label"><i></i>ROBOT DESIGN</div>
+<div class="split reveal">
+<div class="schematic">
+<img class="cut" width="1402" height="1122" src="assets/link.png" alt="로봇 설계 콘셉트" data-alt="Robot design concept">
+<button class="pin" data-part="drive" aria-label="구동부" data-aria="Drivetrain" aria-pressed="true"></button>
+<button class="pin" data-part="control" aria-label="제어부" data-aria="Controller" aria-pressed="false"></button>
+<button class="pin" data-part="intake" aria-label="수집부" data-aria="Intake" aria-pressed="false"></button>
+</div>
+<div class="parts">
+<h2 data-en="Robot design">로봇 설계</h2>
+<p data-en="Concept illustration based on the drive code. The finished robot may look different.">주행 코드를 바탕으로 그린 콘셉트입니다.<br>실제 제작 형태와 다를 수 있습니다.</p>
+<div class="rows">
+<details id="drive" open><summary data-en="Drivetrain">구동부</summary><div data-en="Four motors drive the wheels. Reversing the direction of one diagonal pair lets the robot move sideways.">네 개의 모터로 바퀴를 제어합니다. 대각선으로 마주 보는 바퀴 한 쌍을 반대로 돌려 옆으로 이동합니다.</div></details>
+<details id="control"><summary data-en="Controller">제어부</summary><div data-en="The controller checks the starting position, robot dimensions, and calibrated distances before allowing a parking run.">출발 위치, 로봇 크기, 1초 동안의 이동 거리를 확인합니다. 실측값이 없으면 주차 모드가 실행되지 않습니다.</div></details>
+<details id="intake"><summary data-en="Intake concept">수집부 구상</summary><div data-en="The concept uses a row of flexible rollers to draw game pieces into the frame. Roller spacing would be tested with the actual pieces.">앞쪽에 부드러운 롤러를 나란히 배치해 경기물을 안으로 끌어들이는 구상입니다. 롤러 간격은 실물 테스트로 정합니다.</div></details>
+</div></div>
+</div></section>
+<footer id="contact" class="block">
+<div class="label"><i></i>CONTACT</div>
+<div class="contact-body">
+<div class="contact-message">
+<h2 data-en="Let’s build together.">함께 만들어요.</h2>
+<p data-en="Thank you for cheering on Team 34049 LINK as we explore what’s possible.">새로운 가능성을 찾아가는 팀 34049 LINK에 많은 관심과 응원 부탁드립니다.</p>
+<div class="email"><a id="mail" href="mailto:jbshlink@gmail.com">jbshlink@gmail.com</a><button id="copy" aria-label="이메일 복사" data-aria="Copy email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 5V4Q16 2 14 2H5Q3 2 3 4V14Q3 16 5 16"/></svg></button></div>
+<small role="status" id="copied"></small>
+</div>
+<div class="channels">
+  <a class="channel" id="instagram" href="https://www.instagram.com/biobuzz_link/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.65"/><circle cx="18.05" cy="5.95" r="1.32" fill="currentColor" stroke="none"/></svg>
+    Instagram
+  </a>
+  <a class="channel" id="github" href="https://github.com/LINK-bizbuzz" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .55a11.75 11.75 0 0 0-3.71 22.9c.59.11.8-.25.8-.56v-2.2c-3.27.71-3.96-1.39-3.96-1.39-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.1-.76.41-1.28.75-1.57-2.61-.3-5.35-1.3-5.35-5.81 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.24 1.21a11.2 11.2 0 0 1 5.9 0c2.24-1.53 3.23-1.21 3.23-1.21.65 1.62.24 2.82.12 3.12a4.56 4.56 0 0 1 1.22 3.16c0 4.52-2.75 5.51-5.37 5.8.42.36.8 1.08.8 2.18v3.23c0 .31.21.68.81.56A11.75 11.75 0 0 0 12 .55Z"/></svg>
+    GitHub
+  </a>
+  <a class="channel" id="youtube" href="https://www.youtube.com/channel/UCLSKrjCTTWwIudmOk2y3XHA" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23.5 6.3a3 3 0 0 0-2.1-2.1C19.5 3.7 12 3.7 12 3.7s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.7 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.7.5-5.7s0-3.8-.5-5.7ZM9.6 8.45v7.1L15.8 12Z"/></svg>
+    YouTube
+  </a>
+  <div class="channel" id="support">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.5 12.3A5.7 5.7 0 0 1 11.6 4.3L12 4.8l.4-.5a5.7 5.7 0 0 1 8.1 8Z"/></svg>
+    <span data-en="Support LINK">팀 후원하기</span>
+    <small data-en="Coming soon">준비 중</small>
+  </div>
+</div>
+</div>
+<div class="foot"><span>© LINK ROBOTICS</span><a href="#home" data-en="Back to top">맨 위로</a></div>
+</footer>
+</main>
+<dialog aria-labelledby="portfolio-title">
+<form method="dialog"><button class="close" aria-label="닫기" data-aria="Close">×</button></form>
+<div class="label"><i></i>FTC BIOBUZZ · JAVA</div>
+<h2 id="portfolio-title">Leave + Park</h2>
+<h3 data-en="Leaving the wall">벽에서 출발하기</h3><p data-en="LEAVE commands a 0.55-second forward drive at 30% power. Scoring requires the robot to be clear of the wall when autonomous play ends.">LEAVE는 출력 30%로 0.55초 전진합니다. 자율주행이 끝났을 때 벽에서 떨어져 있어야 득점합니다.</p>
+<h3 data-en="Parking in the loading zone">로딩 존에 주차하기</h3><p data-en="PARK uses the starting wall and offset to plan a route. From the alliance wall it drives forward, strafes to the center of the zone, then backs in.">PARK는 출발 벽과 시작 위치에 따라 경로를 정합니다. 동맹 벽에서 출발하면 전진한 뒤 로딩 존 중앙까지 옆으로 이동하고, 후진해 주차합니다.</p>
+<h3 data-en="The next test">다음 실험</h3><p data-en="Measure the robot’s footprint and one-second travel in both directions to unlock PARK. The animation illustrates the route, not a measured run.">로봇의 길이와 폭, 1초간 전진·횡이동한 거리를 측정해야 PARK를 실행할 수 있습니다. 화면의 주행 경로는 원리를 보여 주는 예시입니다.</p>
+<small>BioBuzzLeaveParkAuto.java · BIOBUZZ TU02 §10.5.4</small>
+</dialog>
+</body>
+</html>
