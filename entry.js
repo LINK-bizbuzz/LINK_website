@@ -21,9 +21,9 @@ function startIntro() {
   window.scrollTo({top:0,behavior:'instant'});
   void entry.offsetWidth;
   root.classList.add('entering');
-  finishTimer = setTimeout(finishIntro,3350);
+  finishTimer = setTimeout(finishIntro,3850);
 }
-if(root.classList.contains('entering')) finishTimer = setTimeout(finishIntro,3350);
+if(root.classList.contains('entering')) finishTimer = setTimeout(finishIntro,3850);
 $('#again').onclick = startIntro;
 document.addEventListener('keydown', e => {
   if (['Tab','Enter','Escape',' '].includes(e.key)) finishIntro();

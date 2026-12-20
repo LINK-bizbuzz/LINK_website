@@ -31,13 +31,15 @@ if ((!location.hash || location.hash === '#home') && navigationType !== 'back_fo
 <body>
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<symbol id="word" viewBox="0 0 466 140">
-<g transform="translate(29 0) skewX(-12)" fill="currentColor">
-<path d="M1 0H51V100H111V140H1Z"/>
-<path d="M119 0H169V140H119Z"/>
-<path d="M180 0H228L274 68V0H321V140H274L227 72V140H180Z" transform="translate(18) scale(.90 1)"/>
-<path d="M322 0H371V49L413 0H473L410 68L475 140H411L371 91V140H322Z" transform="translate(59) scale(.8 1)"/>
+<symbol id="word" viewBox="0 0 757 310">
+<g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+<path d="M235 29H306L135 237H311L340 305H6Z"/>
+<path d="M389 5H739L668 92L583 95L603 69H416L334 165H255Z"/>
+<path d="M408.5 143L334 230L363 295L459 182A61 61 0 0 1 408.5 143Z"/>
+<path d="M562 120L647 117L620 152H751L704 213L648 214L689 275H618L569 212L514 275H436Z"/>
 </g>
+<circle cx="465.4" cy="120.3" r="38.2" fill="currentColor"/>
+<circle cx="465.4" cy="120.3" r="15" fill="#ff5014"/>
 </symbol>
 <clipPath id="edge" clipPathUnits="objectBoundingBox">
 <path transform="scale(.000713267 .000891266)" clip-rule="evenodd" d="M4 710L11 659L38 597L69 543L104 526L145 520L205 528L239 550L240 516L315 488L358 470L470 440L488 424L516 421L522 399L537 365L563 365L573 352L607 361L634 357L672 364L847 65Q856 32 878 34Q902 -7 930 13Q980 -1 989 56L1060 59Q1080 27 1122 35Q1154 1 1198 34L1186 114L1144 180L1136 307L1162 306Q1217 311 1206 341L1233 331L1223 439L1279 445L1327 448L1376 460L1395 509L1388 574L1377 628L1354 694L1320 733L1297 741L1255 733L1238 753L970 914L948 1004L903 1077L863 1111L810 1108L743 1092L715 1077L689 1021L558 1114L61 951L47 930L47 853L24 830L5 757Z M801 355L894 200L922 158L936 125L950 118L1039 119L925 310L897 305L872 310L855 319L841 355Z M1050 335L1095 259L1090 301L1071 322Z"/>
@@ -45,14 +47,21 @@ if ((!location.hash || location.hash === '#home') && navigationType !== 'back_fo
 <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
 </defs></svg>
 <section id="home" aria-label="LINK">
-  <div class="curtain" aria-hidden="true"><div></div></div>
   <canvas id="ribbons" aria-hidden="true"></canvas>
   <div class="mast intro-detail">
     <div class="team-id"><img src="assets/mark.svg" alt="">TEAM 34049</div>
     <div class="tools"><svg aria-hidden="true"><use href="#globe"/></svg><button data-lang="ko" aria-pressed="true" aria-label="한국어">KO</button><span></span><button data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
   </div>
   <div class="centerpiece">
-    <h1><span class="sr">LINK</span><svg viewBox="0 0 466 140" aria-hidden="true"><use href="#word"/></svg></h1>
+    <h1><span class="sr">LINK</span><span class="depth" aria-hidden="true"><span class="logo">
+      <svg class="piece p-l" viewBox="0 0 757 310"><path d="M235 29H306L135 237H311L340 305H6Z"/></svg>
+      <svg class="piece p-t" viewBox="0 0 757 310"><path d="M389 5H739L668 92L583 95L603 69H416L334 165H255Z"/></svg>
+      <svg class="piece p-k" viewBox="0 0 757 310"><path d="M562 120L647 117L620 152H751L704 213L648 214L689 275H618L569 212L514 275H436Z"/></svg>
+      <svg class="piece p-i" viewBox="0 0 757 310"><path d="M408.5 143L334 230L363 295L459 182A61 61 0 0 1 408.5 143Z"/></svg>
+      <svg class="piece p-dot" viewBox="0 0 757 310"><circle cx="465.4" cy="120.3" r="38.2"/><circle class="core" cx="465.4" cy="120.3" r="15"/></svg>
+      <svg class="shards" viewBox="0 0 757 310"><path class="s1" d="M0 0L9 -2L4 22L-5 24Z"/><path class="s2" d="M0 0L7 0L3 15L-4 15Z"/><path class="s3" d="M0 0L12 -3L8 9L-4 12Z"/><path class="s4" d="M0 0L6 -1L2 18L-4 19Z"/></svg>
+      <i class="flare"></i>
+    </span></span></h1>
     <div class="choices" role="navigation" aria-label="LINK">
       <a href="#team" data-en="Team">팀</a>
       <a href="#work" data-en="Work">결과물</a>
@@ -69,7 +78,7 @@ if ((!location.hash || location.hash === '#home') && navigationType !== 'back_fo
 </section>
 <header>
 <div class="bar">
-<a href="#home" aria-label="LINK" class="brand"><img src="assets/mark.svg" alt=""><svg aria-hidden="true" viewBox="0 0 466 140"><use href="#word"/></svg></a>
+<a href="#home" aria-label="LINK" class="brand"><img src="assets/mark.svg" alt=""><svg aria-hidden="true" viewBox="0 0 757 310"><use href="#word"/></svg></a>
 <nav id="nav"><a href="#team" data-en="Team">팀</a><a href="#work" data-en="Work">결과물</a><a href="#robot" data-en="Robot design">로봇 설계</a><a href="#contact" data-en="Contact">문의</a></nav>
 <div class="tools"><svg aria-hidden="true"><use href="#globe"/></svg><button data-lang="ko" aria-pressed="true" aria-label="한국어">KO</button><span></span><button data-lang="en" aria-pressed="false" aria-label="English">EN</button>
 <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div>
