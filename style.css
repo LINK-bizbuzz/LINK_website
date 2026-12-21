@@ -16,8 +16,7 @@ header{height:var(--nav);position:sticky;top:0;z-index:10;background:var(--paper
 .bar{height:100%;border-bottom:1px solid var(--rule)}
 .progress{position:absolute;bottom:0;left:var(--pad);width:calc(100% - 2 * var(--pad));height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 .brand{gap:8px}
-.brand img{width:clamp(43px,3.7vw,64px)}
-.brand svg{width:clamp(60px,5.2vw,88px)}
+.brand svg{width:clamp(84px,7.4vw,124px)}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(36px,4.5vw,96px);font-weight:660;font-size:1.06rem;white-space:nowrap}
 nav a{position:relative;padding:12px 0}
 nav a:after{content:'';position:absolute;left:0;right:0;bottom:3px;background:var(--accent);height:3px;transform:scaleX(0);transition:transform .25s}
@@ -133,7 +132,7 @@ dialog small{display:block;border-top:1px solid var(--rule);padding-top:1rem;mar
 @media(max-width:980px){nav{gap:26px;font-size:1rem}.split{gap:5%}.block{padding-inline:5%}.pin{width:35px;height:35px}}
 @media(max-width:760px){
 :root{--pad:6%;--nav:68px}
-.brand img{width:36px}.brand svg{width:52px}.brand{gap:5px}
+.brand svg{width:78px}
 .tools{gap:8px;font-size:.82rem}.tools>svg{width:17px}
 .menu{display:grid;align-content:center;gap:6px;margin-left:12px;width:26px}
 .menu i{width:100%;height:2px;background:currentColor;transition:transform .25s}

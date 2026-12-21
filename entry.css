@@ -26,7 +26,7 @@
 .mast {top:clamp(15px,3.6svh,54px)}
 .entry-bottom {bottom:clamp(15px,3.6svh,54px)}
 .team-id,#again {display:flex;align-items:center;gap:.72em;font-size:clamp(.85rem,1.12vw,1.3rem);font-weight:820;letter-spacing:.03em}
-.team-id img {width:3.3em;filter:brightness(0)}
+.team-id svg {width:5.6em}
 #home .tools>span {background:#15151566}
 #home .tools [aria-pressed=false] {color:#141414ad;font-weight:500}
 #home .tools button:hover {color:white}
@@ -124,7 +124,7 @@ a.channel:is(:hover,:focus-visible) {padding-left:.4em;text-decoration:underline
   .choices a {font-size:clamp(1rem,4.45vw,1.5rem);padding-inline:.32em}
   :lang(en) .choices a {font-size:clamp(.9rem,4.05vw,1.45rem)}
   .team-id {font-size:.79rem}
-  .team-id img {width:2.7em}
+  .team-id svg {width:4.6em}
   #home {--lift:4svh}
   .mast {top:clamp(12px,2.4svh,30px)}
   .entry-bottom {bottom:clamp(12px,2.4svh,30px)}
