@@ -1,4 +1,4 @@
-/* The LINK logo assembles on the same orange surface as the menu. */
+/* The LINK logo video plays on the same orange surface as the menu. */
 #home {
   --edge:clamp(24px,3.8vw,84px);
   --lift:clamp(34px,6.5svh,85px);
@@ -12,68 +12,16 @@
 @keyframes floatIn {from{opacity:0}}
 @keyframes lift {from{transform:translate(-50%,-50%)}}
 @keyframes choiceIn {from{opacity:0;transform:translateY(15px)}}
-.entering .centerpiece {animation:lift .76s 2.55s var(--ease) backwards}
-.entering .choices a {animation:choiceIn .48s calc(2.85s + var(--n)*.07s) var(--ease) backwards}
-.entering .intro-detail {animation:floatIn .65s 2.95s ease backwards}
-.entering #ribbons {animation:floatIn 1.1s 2.5s ease backwards}
+.entering.landed .choices a {animation:choiceIn .48s calc(1.1s + var(--n)*.07s) var(--ease) backwards}
+.entering.landed .intro-detail {animation:floatIn .65s 1.2s ease backwards}
+.entering.landed #ribbons {animation:floatIn 1.1s .8s ease backwards}
 #ribbons {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-/* Logo intro, after the video: the pieces fly in from depth, the dot lands and lights up. */
-.depth {display:block}
-.logo {position:relative;display:block;aspect-ratio:757/310;perspective:1100px}
-.logo svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.piece {fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round;transform-origin:var(--o)}
-.piece .core {fill:var(--accent);stroke:none}
-.p-l {--o:23% 54%;--from:translate3d(-38%,8%,-900px) rotateY(55deg) rotateZ(-8deg);--d:.12s;--t:1.15s}
-.p-k {--o:78% 63%;--from:translate3d(38%,-6%,-900px) rotateY(-55deg) rotateZ(8deg);--d:.12s;--t:1.15s}
-.p-t {--o:66% 27%;--from:translate3d(4%,-55%,-700px) rotateX(70deg) rotateZ(-6deg);--d:.5s;--t:1.05s}
-.p-i {--o:53% 71%;--from:translate3d(-6%,70%,-500px) rotateX(-70deg) rotateZ(14deg);--d:.95s;--t:.9s}
-.p-dot {--o:61.5% 38.8%;stroke:none}
-.shards {fill:currentColor;pointer-events:none}
-.shards path {opacity:0;transform-box:fill-box;transform-origin:center}
-.s1 {--sx:420px;--sy:150px;--ex:395px;--ey:330px;--sr:-40deg;--er:-130deg;--d:1.05s}
-.s2 {--sx:470px;--sy:165px;--ex:520px;--ey:345px;--sr:20deg;--er:150deg;--d:1.12s}
-.s3 {--sx:445px;--sy:120px;--ex:330px;--ey:300px;--sr:10deg;--er:-200deg;--d:1.2s}
-.s4 {--sx:500px;--sy:140px;--ex:600px;--ey:320px;--sr:-15deg;--er:120deg;--d:1.28s}
-.flare {position:absolute;left:61.5%;top:38.8%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;pointer-events:none;
-  background:radial-gradient(circle,#fff6e4 0 8%,#ffd39a 17%,#ff8a4f66 34%,#ff501400 62%)}
-@keyframes assemble {
-  0% {opacity:0;transform:var(--from)}
-  30% {opacity:1}
-  100% {opacity:1;transform:none}
-}
-@keyframes dotIn {
-  0% {opacity:0;transform:translate3d(0,-70%,260px) scale(.7)}
-  40% {opacity:1}
-  72% {transform:translate3d(0,2.5%,0) scale(1)}
-  86% {transform:translate3d(0,-1%,0)}
-  100% {opacity:1;transform:none}
-}
-@keyframes shard {
-  0% {opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--sr))}
-  18% {opacity:1}
-  70% {opacity:1}
-  100% {opacity:0;transform:translate(var(--ex),var(--ey)) rotate(var(--er))}
-}
-@keyframes ignite {
-  0%,8% {fill:#0b0b0b}
-  38% {fill:#fff3dc}
-  100% {fill:var(--accent)}
-}
-@keyframes flare {
-  0% {opacity:0;scale:.25}
-  30% {opacity:1;scale:1}
-  100% {opacity:0;scale:1.5}
-}
-@keyframes settle {
-  0%,72% {filter:drop-shadow(0 1.6vw 1.1vw #0000004d)}
-  100% {filter:drop-shadow(0 0 0 #0000)}
-}
-.entering .depth {animation:settle 2.6s ease-out backwards}
-.entering .piece:not(.p-dot) {animation:assemble var(--t) var(--d) cubic-bezier(.14,.86,.24,1) backwards}
-.entering .p-dot {animation:dotIn .7s 1.15s cubic-bezier(.3,.7,.3,1) backwards}
-.entering .p-dot .core {animation:ignite .85s 1.95s ease-out backwards}
-.entering .shards path {animation:shard .85s var(--d) cubic-bezier(.4,0,.8,.6) backwards}
-.entering .flare {animation:flare .9s 1.95s ease-out backwards}
+/* Intro video. When it ends, the transparent logo takes its place, holds, then moves into place in one step. */
+.intro-video {display:none}
+.entering .intro-video {display:block;cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;z-index:2;pointer-events:none;background:transparent}
+.entering.landed .intro-video {opacity:0;transition:opacity .12s}
+#home h1 .logo {transform-origin:0 0}
+.entering:not(.landed) #home h1 .logo,.entering:not(.landed) .choices,.entering:not(.landed) .intro-detail,.entering:not(.landed) #ribbons {opacity:0}
 .mast,.entry-bottom {position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
 .mast {top:clamp(15px,3.6svh,54px)}
 .entry-bottom {bottom:clamp(15px,3.6svh,54px)}
@@ -103,7 +51,7 @@
 .choices a:is(:hover,:focus-visible):after {transform:skewX(-12deg) scaleX(1);transform-origin:left center}
 .choices a:is(:hover,:focus-visible) {color:var(--paper)}
 .choices i {width:1px;height:1em;background:currentColor;opacity:.48;transform:skewX(-17deg)}
-.entering .choices i {animation:floatIn .5s 3.2s backwards}
+.entering.landed .choices i {animation:floatIn .5s 1.45s backwards}
 #home :focus-visible {outline-color:currentColor}
 #home:focus,#team:focus,#robot:focus,#contact:focus,#work:focus {outline:none}
 .entering #home .choices,.entering #home .intro-detail {pointer-events:none}

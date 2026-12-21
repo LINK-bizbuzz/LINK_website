@@ -8,11 +8,74 @@ categories.slice(1).forEach(link => {
   link.before(separator);
 });
 
-// Same clock for the two panels, logotype and navigation, including replay.
-let finishTimer;
+// The intro is the team's logo video. A portrait screen gets the mobile cut, any other screen the PC cut.
+// When it ends, the transparent logo takes the video's place, holds, then gets smaller and moves into place in one step.
+const introVideo = $('.intro-video');
+const heroLogo = $('#home h1 .logo');
+const cuts = {
+  pc: {src:'assets/intro-pc.mp4', w:1920, h:1080, box:[369.8,304.5,1179.7]},
+  mobile: {src:'assets/intro-mobile.mp4', w:1080, h:1920, box:[100,784,879.5]}
+};
+const HOLD = 800;   // the finished logo shows for about 0.3 s at the end of the video, plus this = about 1.1 s
+const MOVE = 700;
+const portraitScreen = matchMedia('(max-aspect-ratio: 1/1)');
+let finishTimer, landTimer, logoMove, introRun = 0;
 function finishIntro() {
   clearTimeout(finishTimer);
-  root.classList.remove('entering');
+  clearTimeout(landTimer);
+  introRun++;
+  introVideo.pause();
+  if (logoMove) logoMove.cancel();
+  root.classList.remove('entering','landed');
+}
+// Where the logo sits in the video frame, on screen, while the video covers the intro.
+function videoLogoRect(cut) {
+  const home = entry.getBoundingClientRect();
+  const s = Math.max(home.width/cut.w, home.height/cut.h);
+  const [bx,by,bw] = cut.box;
+  return {left:home.left + (home.width - cut.w*s)/2 + bx*s, top:home.top + (home.height - cut.h*s)/2 + by*s, width:bw*s};
+}
+function land(run,cut) {
+  if (run !== introRun || !root.classList.contains('entering') || root.classList.contains('landed')) return;
+  clearTimeout(landTimer);
+  root.classList.add('landed');
+  if (logoMove) logoMove.cancel();
+  if (cut) {
+    // In the 794 x 324 symbol the logo is drawn from x 5, y 5, and is 783.8 wide.
+    const r = heroLogo.getBoundingClientRect();
+    const from = videoLogoRect(cut);
+    const k = from.width/(r.width*783.8/794);
+    const tx = from.left - r.left - k*r.width*5/794;
+    const ty = from.top - r.top - k*r.height*5/324;
+    const start = 'translate('+tx+'px,'+ty+'px) scale('+k+')';
+    logoMove = heroLogo.animate([
+      {transform:start},
+      {transform:start,offset:HOLD/(HOLD+MOVE),easing:'cubic-bezier(.65,0,.25,1)'},
+      {transform:'none'}
+    ],{duration:HOLD+MOVE});
+  } else {
+    logoMove = heroLogo.animate([{opacity:0},{opacity:1}],{duration:400,delay:HOLD,fill:'backwards'});
+  }
+  clearTimeout(finishTimer);
+  finishTimer = setTimeout(finishIntro,HOLD+MOVE+800);
+}
+function playIntro() {
+  const run = ++introRun;
+  const cut = portraitScreen.matches ? cuts.mobile : cuts.pc;
+  if (logoMove) logoMove.cancel();
+  root.classList.remove('landed');
+  introVideo.onended = () => land(run,cut);
+  introVideo.onerror = () => land(run);
+  introVideo.muted = true;
+  introVideo.preload = 'auto';
+  if (introVideo.getAttribute('src') !== cut.src) introVideo.src = cut.src;
+  introVideo.pause();
+  try { introVideo.currentTime = 0; } catch {}
+  // If the video cannot play, the logo still appears, and the intro never waits forever.
+  clearTimeout(landTimer);
+  landTimer = setTimeout(() => land(run),12000);
+  const started = introVideo.play();
+  if (started) started.catch(() => land(run));
 }
 function startIntro() {
   finishIntro();
@@ -21,9 +84,9 @@ function startIntro() {
   window.scrollTo({top:0,behavior:'instant'});
   void entry.offsetWidth;
   root.classList.add('entering');
-  finishTimer = setTimeout(finishIntro,3850);
+  playIntro();
 }
-if(root.classList.contains('entering')) finishTimer = setTimeout(finishIntro,3850);
+if(root.classList.contains('entering')) playIntro();
 $('#again').onclick = startIntro;
 document.addEventListener('keydown', e => {
   if (['Tab','Enter','Escape',' '].includes(e.key)) finishIntro();
